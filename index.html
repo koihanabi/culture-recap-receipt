@@ -303,7 +303,7 @@ $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='Arrow
 $('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;if(cur==='music')loadLink(q);else search(q)});
 $('lkAdd').addEventListener('click',()=>{const t=$('lkT').value.trim();if(!t){$('st').textContent='곡 제목을 입력해 주세요.';$('lkT').focus();return}pick({title:t.slice(0,80),creator:$('lkA').value.trim().slice(0,60),year:'',sub:'',src:$('lk').dataset.src||'',link:$('lk').dataset.url||''})});
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pick(last[+b.dataset.i])});
-function parseMn(v){const t=v.trim().replace(/^[『「《〈<"“'‘]+|[』」》〉>"”'’]+$/g,'').trim()||v.trim();return {title:t.slice(0,80),creator:'',year:'',sub:''}}
+function parseMn(v){const auto=['poem','novel','movie','drama'].includes(cur);const t=auto?(v.trim().replace(/^[『「《〈<"“'‘]+|[』」》〉>"”'’]+$/g,'').trim()||v.trim()):v.trim();return {title:t.slice(0,80),creator:'',year:'',sub:''}}
 let mnPrev,mnCat=null;
 $('mnT').addEventListener('input',()=>{const v=$('mnT').value.trim();if(mnCat!==cur){mnCat=cur;mnPrev=st.picks[cur]}if(v){st.picks[cur]=parseMn(v);if(st.off[cur]){delete st.off[cur];renderTabs()}}else if(mnPrev)st.picks[cur]=mnPrev;else delete st.picks[cur];save();renderReceipt()});
 $('mn').addEventListener('submit',e=>{e.preventDefault();const v=$('mnT').value.trim();if(!v){$('mnT').focus();return}mnCat=null;pick(parseMn(v));$('mnT').value=''});
